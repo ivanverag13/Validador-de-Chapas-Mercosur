@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificador de Chapas MERCOSUR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="estacion">
+    <p class="eyebrow">Sistema de verificación vehicular · MERCOSUR</p>
+
+    <section class="plate-wrap">
+      <div class="plate" id="plate">
+        <div class="plate-band">
+          <span class="plate-band-flag" aria-hidden="true">🇵🇾</span>
+          <span class="plate-band-text">MERCOSUR</span>
+        </div>
+        <div class="plate-body">
+          <span id="plateText" class="plate-text">— — — — — — —</span>
+        </div>
+      </div>
+      <p class="plate-hint">Formato esperado: 4 letras + 3 números — ej. ABCD123</p>
+    </section>
+
+    <form id="formChapa" class="form-chapa" autocomplete="off">
+      <label for="chapaInput">Número de chapa</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="chapaInput"
+          name="chapa"
+          maxlength="7"
+          placeholder="ABCD123"
+          autocapitalize="characters"
+        />
+        <button type="submit">Verificar</button>
+      </div>
+    </form>
+
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <section class="log-panel">
+      <p class="log-title">Registro de verificaciones</p>
+      <ul id="log" class="log-list"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

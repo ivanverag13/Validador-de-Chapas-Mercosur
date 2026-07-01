@@ -1,0 +1,309 @@
+:root {
+  --bg: #12151c;
+  --panel: #1a1f29;
+  --panel-border: #262c39;
+  --plate-white: #f6f3ea;
+  --mercosur-blue: #0f3d91;
+  --mercosur-blue-hover: #144bb0;
+  --valid-green: #2f8f5b;
+  --invalid-red: #c1443c;
+  --ink: #e8e6df;
+  --muted: #8a8f9c;
+  --gold: #c9a227;
+
+  --font-plate: 'Oswald', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% -10%, #1c2436 0%, var(--bg) 55%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.estacion {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+/* --- PLACA --- */
+.plate-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.plate {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 400 / 130;
+  background: var(--plate-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease;
+}
+
+.plate-band {
+  background: var(--mercosur-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.plate-band-flag {
+  font-size: 11px;
+}
+
+.plate-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-text {
+  font-family: var(--font-plate);
+  font-weight: 600;
+  font-size: clamp(22px, 7vw, 34px);
+  letter-spacing: 0.12em;
+  color: #1a1a1a;
+}
+
+.plate-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+}
+
+.plate.is-valid {
+  box-shadow: 0 0 0 3px var(--valid-green), 0 20px 40px -20px rgba(47, 143, 91, 0.5);
+  animation: stamp 0.4s ease;
+}
+
+.plate.is-invalid {
+  box-shadow: 0 0 0 3px var(--invalid-red), 0 20px 40px -20px rgba(193, 68, 60, 0.5);
+  animation: shake 0.4s ease;
+}
+
+@keyframes stamp {
+  0% {
+    transform: scale(1.08) rotate(-1.5deg);
+  }
+  60% {
+    transform: scale(0.98) rotate(0.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* --- FORMULARIO --- */
+.form-chapa {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-chapa label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#chapaInput {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: var(--font-plate);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#chapaInput:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+.form-chapa button {
+  background: var(--mercosur-blue);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.form-chapa button:hover {
+  background: var(--mercosur-blue-hover);
+}
+
+.form-chapa button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --- ESTADO --- */
+.status {
+  min-height: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.status.valida {
+  color: var(--valid-green);
+}
+
+.status.invalida {
+  color: var(--invalid-red);
+}
+
+/* --- REGISTRO --- */
+.log-panel {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.log-title {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+
+.log-list li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  animation: slideIn 0.25s ease;
+}
+
+.log-list li .tag-valida {
+  color: var(--valid-green);
+}
+
+.log-list li .tag-invalida {
+  color: var(--invalid-red);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate.is-valid,
+  .plate.is-invalid,
+  .log-list li {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .input-row {
+    flex-direction: column;
+  }
+
+  .form-chapa button {
+    padding: 12px;
+  }
+}

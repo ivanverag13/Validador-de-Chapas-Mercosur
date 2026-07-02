@@ -3,7 +3,6 @@ from flask import Flask, render_template, request, jsonify
 app = Flask(__name__)
 
 
-# --- Tu código, sin modificaciones ---
 def valid(c):
     for character in c:
         if not character.isalnum():
@@ -24,7 +23,6 @@ def valid(c):
     else:
         return True
     cambio = 0
-# --- Fin de tu código ---
 
 
 @app.route("/")
